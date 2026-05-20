@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A responsive Netflix-inspired streaming UI built with pure HTML, CSS, and JavaScript.">
+  <title>Netflix Clone</title>
+  <link rel="preconnect" href="https://image.tmdb.org">
+  <link rel="preconnect" href="https://www.youtube.com">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <a class="brand" href="#" aria-label="Netflix home">NETFLIX</a>
+
+    <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+      <a class="active" href="#home">Home</a>
+      <a href="#tv-shows">TV Shows</a>
+      <a href="#movies">Movies</a>
+      <a href="#new-popular">New &amp; Popular</a>
+      <a href="#my-list">My List</a>
+    </nav>
+
+    <div class="header-actions">
+      <label class="search-shell" for="searchInput">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M10.8 18a7.2 7.2 0 1 1 5.1-12.3 7.2 7.2 0 0 1 0 10.2l4.1 4.1-1.5 1.5-4.1-4.1A7.1 7.1 0 0 1 10.8 18Zm0-2.1a5.1 5.1 0 1 0 0-10.2 5.1 5.1 0 0 0 0 10.2Z"/>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Titles, people, genres" autocomplete="off">
+      </label>
+
+      <select class="language-select" aria-label="Select language">
+        <option>EN</option>
+        <option>ES</option>
+        <option>FR</option>
+      </select>
+
+      <div class="profile-wrap">
+        <button class="profile-button" id="profileButton" type="button" aria-label="Open profile menu" aria-expanded="false">
+          <span class="profile-avatar">N</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5H7Z"/></svg>
+        </button>
+        <div class="profile-menu" id="profileMenu">
+          <a href="#">Manage Profiles</a>
+          <a href="#">Account</a>
+          <a href="#">Help Center</a>
+          <a href="#">Sign out of Netflix</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <aside class="mobile-panel" id="mobilePanel" aria-label="Mobile navigation">
+    <a class="active" href="#home">Home</a>
+    <a href="#tv-shows">TV Shows</a>
+    <a href="#movies">Movies</a>
+    <a href="#new-popular">New &amp; Popular</a>
+    <a href="#my-list">My List</a>
+  </aside>
+
+  <main id="home">
+    <section class="hero" id="hero" aria-label="Featured title">
+      <div class="hero-backdrop" id="heroBackdrop"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="hero-kicker" id="heroKicker">Netflix Original</p>
+        <h1 id="heroTitle">Stranger Things</h1>
+        <p class="hero-meta" id="heroMeta">2016 - TV-14 - 4 Seasons - Sci-Fi</p>
+        <p class="hero-description" id="heroDescription">
+          When a young boy vanishes, a small town uncovers a mystery involving secret experiments, supernatural forces, and one strange little girl.
+        </p>
+        <div class="hero-buttons">
+          <button class="primary-button" id="heroPlay" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7L8 5Z"/></svg>
+            Play
+          </button>
+          <button class="secondary-button" id="heroInfo" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 17h2v-6h-2v6Zm0-8h2V7h-2v2Zm1 13a10 10 0 1 1 0-20 10 10 0 0 1 0 20Z"/></svg>
+            More Info
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="search-results" id="searchResults" aria-live="polite" hidden>
+      <div class="section-heading">
+        <h2>Search Results</h2>
+        <span id="resultCount"></span>
+      </div>
+      <div class="results-grid" id="resultsGrid"></div>
+    </section>
+
+    <section class="rows" id="rows" aria-label="Netflix content rows"></section>
+  </main>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <button class="modal-close" id="modalClose" type="button" aria-label="Close details">&times;</button>
+    <div class="modal-panel">
+      <div class="modal-media">
+        <img id="modalImage" src="" alt="">
+        <iframe id="modalTrailer" title="Trailer" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="modal-body">
+        <div class="modal-actions">
+          <button class="primary-button compact" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7L8 5Z"/></svg>
+            Play
+          </button>
+          <button class="icon-action" type="button" aria-label="Add to my list">+</button>
+          <button class="icon-action" type="button" aria-label="Like title">V</button>
+        </div>
+        <h2 id="modalTitle"></h2>
+        <p class="modal-meta" id="modalMeta"></p>
+        <p class="modal-description" id="modalDescription"></p>
+        <p class="modal-cast" id="modalCast"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="#">Audio Description</a>
+      <a href="#">Help Center</a>
+      <a href="#">Gift Cards</a>
+      <a href="#">Media Center</a>
+      <a href="#">Investor Relations</a>
+      <a href="#">Jobs</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Privacy</a>
+      <a href="#">Legal Notices</a>
+      <a href="#">Cookie Preferences</a>
+      <a href="#">Corporate Information</a>
+      <a href="#">Contact Us</a>
+    </div>
+    <button class="service-code" type="button">Service Code</button>
+    <p>&copy; 2026 Netflix Clone UI. Built for demo purposes.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
